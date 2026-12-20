@@ -128,7 +128,7 @@ export default function DailyFoldingPracticePage() {
                   type design.
                 </p>
                 <p className='text-ink'>
-                  04.2026 - 05.2026 / Workshop, Computational Design, Interactive Media / Space PADO
+                  04.2026 - 05.2026 / Computational Design, Interactive Media / Space PADO
                 </p>
               </div>
             </div>

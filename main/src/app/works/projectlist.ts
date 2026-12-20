@@ -43,6 +43,19 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'robotic-drawing',
+    name: 'Interactive Robotic Drawing on Curved Surfaces',
+    cover: '/images/projects/robotic-drawing/cover1.webp',
+    part: '',
+    description:
+      'A web drawing interface and robot pipeline that turns a sketch on a tablet into a marker drawing on a glass bottle, with no robot programming.',
+    meta: '09.2026 - 12.2026 / Robotic Fabrication, Tool Development / CMU 48-555 Architectural Robotics',
+    researchQuestion: '',
+    keyFindings: '',
+    created_date: '2026',
+    skills: ['Digital Fabrication', 'Tool Development', 'Interaction Design'],
+  },
+  {
     slug: 'daily-folding-practice',
     parent: 'typofold',
     name: 'Daily Folding Practice',
@@ -50,7 +63,7 @@ export const projects: Project[] = [
     part: '',
     description:
       'Collaborated with type designer Namju Ok to further develop TypoFold.',
-    meta: '04.2026 - 05.2026 / Workshop, Computational Design, Interactive Media / Space PADO',
+    meta: '04.2026 - 05.2026 / Computational Design, Interactive Media / Space PADO',
     researchQuestion: '',
     keyFindings: '',
     created_date: '2026',

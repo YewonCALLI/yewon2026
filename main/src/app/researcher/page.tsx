@@ -35,39 +35,53 @@ const INTRO: React.ReactNode[] = [
     I received HCI Korea Conference Creative Awards twice, in 2025 and 2023. One was for{' '}
     <TextLink href='/works/typofold'>TypoFold</TextLink>, a tool that unfolds 3D typography into papercraft nets that
     people can print, cut, and assemble, which I developed under the advising of Professor Yongsoon Choi of the{' '}
-    <TextLink href='https://lifestylemedia.org/'>lifestyle media group</TextLink> at Sogang University. The other was <TextLink href='/works/franklin'>Franklin</TextLink>, a
-    gender-debiased Korean fairytale generator.
+    <TextLink href='https://lifestylemedia.org/'>lifestyle media group</TextLink> at Sogang University. The other was{' '}
+    <TextLink href='/works/franklin'>Franklin</TextLink>, a gender-debiased Korean fairytale generator.
   </>,
   <>
     Before joining CMU, I graduated from Sogang University with bachelor&rsquo;s degrees in{' '}
-    <TextLink href='https://creative.sogang.ac.kr/'>Art & Technology</TextLink> and
-    Convergence Software. I worked as a 3D web front-end engineer building interactive science simulations for{' '}
-    <TextLink href='/works/xr-science-museum'>MiraeN&apos;s XR Science Museum</TextLink>. I also worked as a
-    research assistant for Professor Kyootai Lee, a professor in the Graduate School of Management of Technology at
-    Sogang University.
+    <TextLink href='https://creative.sogang.ac.kr/'>Art & Technology</TextLink> and Convergence Software. I worked as a
+    3D web front-end engineer building interactive science simulations for{' '}
+    <TextLink href='/works/xr-science-museum'>MiraeN&apos;s XR Science Museum</TextLink>. I also worked as a research
+    assistant for Professor Kyootai Lee, a professor in the Graduate School of Management of Technology at Sogang
+    University.
   </>,
 ]
 
-const THEMES = [
+const THEMES: {
+  title: string
+  body: string
+  question: string
+  projects: { text: string; href: string }[]
+}[] = [
   {
-    title: 'Computational Origami',
-    body: 'I study how 3D forms can be translated into foldable structures. My work so far unfolds 3D models into paper nets, and addresses the gap between the faces a user perceives and the geometry a renderer produces. Next, I want to take this beyond letterforms to more complex geometries and the foldability constraints they bring.',
-    question: 'How can complex 3D forms be unfolded into nets that remain foldable?',
+    title: 'Computational Folding & Unfolding',
+    body: 'I investigate how three-dimensional geometries can be unfolded into flat patterns and reconstructed into physical forms. In TypoFold, I developed computational methods for unfolding extruded 3D letterforms into papercraft nets. Building on this work, I aim to move beyond extruded geometries and investigate how different geometric and topological properties influence unfoldability. My goal is to develop computational methods that generate non-overlapping, physically realizable unfolding patterns across a broader range of three-dimensional forms.',
+    question:
+      'How do geometric and topological properties influence unfoldability, and how can computational methods address these constraints?',
+    projects: [
+      { text: 'Daily Folding Practice', href: '/works/daily-folding-practice' },
+      { text: 'Weaving Letters', href: '/works/weaving-letters' },
+    ],
   },
   {
     title: 'Fabrication-Aware Design Tools',
-    body: 'Making a form foldable is only half the problem; someone still has to cut, fold, and assemble it. I design tools that account for the physical process of making, so that what looks right on screen can actually be built by hand.',
-    question: 'Which unfolding method is easiest for humans to cut, fold, and assemble?',
+    body: 'A form that can be generated computationally is not necessarily easy to make by hand. Even a geometrically valid net can be difficult to assemble due to small glue tabs, complex cutting paths, or unclear folding sequences. I investigate how computational design tools can incorporate these practical constraints into the design process. My goal is to develop design tools that consider not only the feasibility of physical fabrication but also the effort, skill levels, and experiences of the people involved in making.',
+    question:
+      'How can computational design tools account for physical fabrication constraints and human effort in the making process?',
+    projects: [{ text: 'TypoFold', href: '/works/typofold' }],
   },
   {
-    title: 'Ownership in Human–Tool Collaboration',
-    body: 'Automation makes creation easier, but it can also make the result feel like it belongs to the tool. I study how a tool can automate the tedious parts while leaving the maker enough physical and expressive involvement to feel the result is theirs.',
+    title: 'Creative Agency in Human-Tool Collaboration',
+    body: 'Automation makes creation easier, but it can also make the result feel like it belongs to the tool. I study how a tool can automate the tedious parts while leaving the maker enough physical and expressive involvement to feel the result is theirs. In a TypoFold workshop (N=18), two-thirds of participants said they felt real ownership over what they made, and cutting and folding by hand made them more attached to it than creating only on screen.',
     question: 'How can we provide the convenience of automation while not losing the sense of having made it yourself?',
+    projects: [{ text: 'TypoFold', href: '/works/typofold' }],
   },
   {
-    title: 'AI & Society',
-    body: 'I study how language models and generative systems inherit the biases of the data they learn from, and how such systems can be designed around the people they serve. My earlier work includes debiasing Korean fairytale generation and designing accessible exercise tools with older adults.',
-    question: 'Why do all fairytale girls want a party, while all fairytale boys fight dragons?',
+    title: 'Responsible and Inclusive Computing',
+    body: 'Digital technologies often reflect the assumptions embedded in their data and design processes. I investigate how these assumptions can create biases and barriers for different groups of people. In Franklin, I reduced gender bias in a Korean fairytale generator by debiasing its word embeddings.',
+    question: 'Who does a technology leave out, and how can it be designed around them?',
+    projects: [{ text: 'Franklin', href: '/works/franklin' }],
   },
 ]
 
@@ -200,7 +214,7 @@ export default function ResearcherPage() {
                         </a>
                       ),
                     )}
-                    {row.note && <span className='mt-[2px] text-label text-neutral-500'>{row.note}</span>}
+                    {row.note && <span className='mt-[2px] text-label'>{row.note}</span>}
                   </dd>
                 </div>
               ))}
@@ -210,49 +224,53 @@ export default function ResearcherPage() {
 
         <section className='mt-[80px]'>
           <h2 className='text-label font-medium'>Research Themes</h2>
-          <div className='mt-[24px] grid gap-x-[40px] gap-y-[56px] md:grid-cols-2'>
+          <ul className='mt-[24px] max-w-[720px] text-[14px] leading-snug space-y-[16px]'>
             {THEMES.map((theme, i) => (
-              <article key={theme.title} className='border-t border-black pt-[16px] md:border-t-0 md:pt-0'>
-                <div className='flex items-baseline gap-[12px]'>
-                  <span className='text-heading font-medium text-neutral-500'>{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className='text-heading font-medium text-black'>{theme.title}</h3>
-                </div>
-                <p className='mt-[16px] text-body leading-relaxed'>{theme.body}</p>
-                <p className='mt-[16px] text-label leading-relaxed text-neutral-600'>&ldquo;{theme.question}&rdquo;</p>
-              </article>
+              <li key={theme.title}>
+                <span className='font-medium'>
+                  {String(i + 1).padStart(2, '0')}. {theme.title}
+                </span>
+                <br />
+                {theme.body}
+                <br />
+                <span className='italic'>Q. {theme.question}</span>
+                <br />
+                <span className='text-neutral-500'>Relevant Project: </span>
+                {theme.projects.map((project, j) => (
+                  <span key={project.href}>
+                    {j > 0 && ', '}
+                    <TextLink href={project.href}>{project.text}</TextLink>
+                  </span>
+                ))}
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
         <section className='mt-[80px]'>
           <h2 className='text-label font-medium'>Publications</h2>
-          <ol className='mt-[24px] max-w-[720px]'>
+          <ol className='mt-[24px] max-w-[720px] text-[14px] leading-snug space-y-[16px]'>
             {PUBLICATIONS.map((pub, i) => (
-              <li
-                key={pub.title}
-                className='grid gap-[4px] border-t border-neutral-200 py-[12px] md:grid-cols-[48px_1fr]'
-              >
-                <span className='text-label font-medium text-neutral-500'>[{PUBLICATIONS.length - i}]</span>
-                <span className='text-body leading-snug'>
-                  {pub.authors}. {pub.title} {pub.venue}
-                  {pub.href && (
-                    <>
-                      {' '}
-                      <a
-                        href={pub.href}
-                        target='_blank'
-                        rel='noreferrer'
-                        className='text-label text-neutral-500 hover:text-black'
-                      >
-                        DOI →
-                      </a>
-                    </>
-                  )}
+              <li key={pub.title}>
+                <span className='font-medium'>
+                  [{PUBLICATIONS.length - i}] {pub.title}
                 </span>
+                <br />
+                {pub.authors}
+                <br />
+                {pub.venue}
+                {pub.href && (
+                  <>
+                    {' '}
+                    <a href={pub.href} target='_blank' rel='noreferrer' className='text-neutral-500 hover:text-black'>
+                      DOI →
+                    </a>
+                  </>
+                )}
               </li>
             ))}
           </ol>
-          <p className='mt-[12px] text-label text-neutral-500'>* equal contribution</p>
+          <p className='mt-[16px] text-[14px] leading-snug'>* equal contribution</p>
         </section>
 
         <section className='mt-[80px]'>
@@ -266,17 +284,15 @@ export default function ResearcherPage() {
 
         <section className='mt-[80px]'>
           <h2 className='text-label font-medium'>Teaching & Workshops</h2>
-          <ul className='mt-[24px] max-w-[720px]'>
+          <ul className='mt-[24px] max-w-[720px] text-[14px] leading-snug space-y-[16px]'>
             {TEACHING.map((item) => (
-              <li
-                key={item.text}
-                className='grid gap-[4px] border-t border-neutral-200 py-[12px] md:grid-cols-[160px_1fr]'
-              >
-                <span className='text-label font-medium text-neutral-500'>{item.term}</span>
-                <span className='text-body leading-snug'>
-                  {item.text}
-                  {item.note && <span className='mt-[2px] block text-label text-neutral-500'>{item.note}</span>}
-                </span>
+              <li key={`${item.term}-${item.text}`}>
+                <span className='font-medium text-[14px]'>{item.term} </span>
+                <br />
+                {item.text}
+                <br />
+                <span className='text-[14px]'>{item.note}</span>
+                <br />
               </li>
             ))}
           </ul>

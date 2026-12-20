@@ -12,7 +12,7 @@ interface HeartProjectListProps {
 // md and up: table grouped by year, pinned to the left side of the scene
 export function HeartProjectList({ onProjectClick, selectedIndex }: HeartProjectListProps) {
   return (
-    <div className='h-[calc(100dvh-120px)] w-full overflow-y-auto'>
+    <div className='h-[calc(100dvh-120px)] w-full overflow-y-auto bg-white'>
       {heartYears.map((year) => (
         <div key={year}>
           <div className='border-b border-black'>
